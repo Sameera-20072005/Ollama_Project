@@ -2,9 +2,8 @@ import ollama
 language_model = "hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF" 
 embedding_model = "hf.co/CompendiumLabs/bge-base-en-v1.5-gguf"
 dataset = []
-with open("cat-facts.txt", "r") as f:
+with open("cat-facts.txt", "r", encoding="utf-8") as f:
     dataset = f.readlines()
-    # print(f"Loaded {len(dataset)} cat facts from cat-facts.txt")
 VECTOR_DB = []
 def add_chunk_to_vector_db(chunk):
     embedding = ollama.embed(embedding_model, input=chunk)['embeddings'][0]
